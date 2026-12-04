@@ -1,0 +1,402 @@
+[gd_scene format=3 uid="uid://bhf4kqpwsgo0i"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_3fnq4"]
+
+[sub_resource type="Sky" id="Sky_yddip"]
+sky_material = SubResource("PhysicalSkyMaterial_3fnq4")
+
+[sub_resource type="Environment" id="Environment_vkqoe"]
+background_mode = 2
+background_energy_multiplier = 1.7
+sky = SubResource("Sky_yddip")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+reflected_light_source = 2
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_co6qv"]
+
+[sub_resource type="Compositor" id="Compositor_gjxql"]
+
+[sub_resource type="GDScript" id="GDScript_2hscx"]
+script/source = "extends CharacterBody3D
+
+
+const SPEED = 5.0
+const JUMP_VELOCITY = 4.5
+
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var input_dir := Input.get_vector(\"move_left\", \"move_right\", \"move_forward\", \"move_backward\")
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if direction:
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.z = move_toward(velocity.z, 0, SPEED)
+
+	move_and_slide()
+"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vvysn"]
+
+[node name="Main" type="Node3D" unique_id=873349573]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=51356188]
+environment = SubResource("Environment_vkqoe")
+camera_attributes = SubResource("CameraAttributesPractical_co6qv")
+compositor = SubResource("Compositor_gjxql")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=346504862]
+transform = Transform3D(1, 0, 0, 0, 0.8087115, 0.58820546, 0, -0.58820546, 0.8087115, -2.3206263, 0.6666012, 1.1324835)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=2007537506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = SubResource("GDScript_2hscx")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=1381683752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=1560270827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+current = true
+far = 4000.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1393893282]
+shape = SubResource("CapsuleShape3D_vvysn")
+debug_color = Color(0.9529412, 0, 0.19215687, 1)
+
+[node name="Ground" type="Node3D" parent="." unique_id=160318705]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Ground" unique_id=1327249028]
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Ground" unique_id=1967798293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+use_collision = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Ground" unique_id=84421519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+use_collision = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Ground" unique_id=1094254830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Ground" unique_id=1652326921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
+use_collision = true
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Ground" unique_id=1401285466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+use_collision = true
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Ground" unique_id=1644967901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+use_collision = true
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Ground" unique_id=96698485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Ground" unique_id=1000929030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+use_collision = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Ground" unique_id=1635237137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Ground" unique_id=668255488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -1)
+use_collision = true
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Ground" unique_id=479552390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -1)
+use_collision = true
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Ground" unique_id=1087950212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Ground" unique_id=1592470412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 1)
+use_collision = true
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Ground" unique_id=1177582932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1)
+use_collision = true
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Ground" unique_id=602856310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1)
+use_collision = true
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Ground" unique_id=746241637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Ground" unique_id=882670034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1)
+use_collision = true
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Ground" unique_id=1821386107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
+use_collision = true
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Ground" unique_id=1564379673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -4)
+use_collision = true
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Ground" unique_id=366212961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+use_collision = true
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Ground" unique_id=1503628521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -3)
+use_collision = true
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Ground" unique_id=1008055056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -2)
+use_collision = true
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Ground" unique_id=2008992531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2)
+use_collision = true
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="Ground" unique_id=1383053386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+use_collision = true
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="Ground" unique_id=1404483793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3)
+use_collision = true
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="Ground" unique_id=119752018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
+use_collision = true
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="Ground" unique_id=1592301750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+use_collision = true
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="Ground" unique_id=88975076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+use_collision = true
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="Ground" unique_id=1470426068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
+use_collision = true
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="Ground" unique_id=1399792752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -3)
+use_collision = true
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="Ground" unique_id=1148600160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -2)
+use_collision = true
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="Ground" unique_id=398726272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+use_collision = true
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="Ground" unique_id=1359941891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -2)
+use_collision = true
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="Ground" unique_id=888955047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -3)
+use_collision = true
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="Ground" unique_id=551687808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -4)
+use_collision = true
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="Ground" unique_id=1358889078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -3)
+use_collision = true
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="Ground" unique_id=1847636666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4)
+use_collision = true
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="Ground" unique_id=622345682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+use_collision = true
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="Ground" unique_id=1815844024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+use_collision = true
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="Ground" unique_id=118644199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+use_collision = true
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="Ground" unique_id=1763371331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
+use_collision = true
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="Ground" unique_id=1445669552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2)
+use_collision = true
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="Ground" unique_id=255066396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -3)
+use_collision = true
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="Ground" unique_id=1545904368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+use_collision = true
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="Ground" unique_id=612845758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="Ground" unique_id=250297735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -1)
+use_collision = true
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="Ground" unique_id=1621861348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1)
+use_collision = true
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="Ground" unique_id=1924270992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="Ground" unique_id=1815288312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1)
+use_collision = true
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="Ground" unique_id=79615265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 1)
+use_collision = true
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="Ground" unique_id=815853259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1)
+use_collision = true
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="Ground" unique_id=2003328287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D54" type="CSGBox3D" parent="Ground" unique_id=1769517534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -1)
+use_collision = true
+
+[node name="CSGBox3D55" type="CSGBox3D" parent="Ground" unique_id=519360151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -6)
+use_collision = true
+
+[node name="CSGBox3D56" type="CSGBox3D" parent="Ground" unique_id=681305293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -7)
+use_collision = true
+
+[node name="CSGBox3D57" type="CSGBox3D" parent="Ground" unique_id=1082051935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -7)
+use_collision = true
+
+[node name="CSGBox3D58" type="CSGBox3D" parent="Ground" unique_id=506101151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -6)
+use_collision = true
+
+[node name="CSGBox3D59" type="CSGBox3D" parent="Ground" unique_id=1709947542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -5)
+use_collision = true
+
+[node name="CSGBox3D60" type="CSGBox3D" parent="Ground" unique_id=556121115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5)
+use_collision = true
+
+[node name="CSGBox3D61" type="CSGBox3D" parent="Ground" unique_id=1174698659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -5)
+use_collision = true
+
+[node name="CSGBox3D62" type="CSGBox3D" parent="Ground" unique_id=227806891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -6)
+use_collision = true
+
+[node name="CSGBox3D63" type="CSGBox3D" parent="Ground" unique_id=1423889435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -7)
+use_collision = true
+
+[node name="CSGBox3D64" type="CSGBox3D" parent="Ground" unique_id=1358811896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+use_collision = true
+
+[node name="CSGBox3D65" type="CSGBox3D" parent="Ground" unique_id=446797707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+use_collision = true
+
+[node name="CSGBox3D66" type="CSGBox3D" parent="Ground" unique_id=410373497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -7)
+use_collision = true
+
+[node name="CSGBox3D67" type="CSGBox3D" parent="Ground" unique_id=1515730588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -6)
+use_collision = true
+
+[node name="CSGBox3D68" type="CSGBox3D" parent="Ground" unique_id=46243125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -5)
+use_collision = true
+
+[node name="CSGBox3D69" type="CSGBox3D" parent="Ground" unique_id=544283527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+use_collision = true
+
+[node name="CSGBox3D70" type="CSGBox3D" parent="Ground" unique_id=436126342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -5)
+use_collision = true
+
+[node name="CSGBox3D71" type="CSGBox3D" parent="Ground" unique_id=1522143329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -6)
+use_collision = true
+
+[node name="CSGBox3D72" type="CSGBox3D" parent="Ground" unique_id=2021546073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -7)
+use_collision = true
+
+[node name="CSGBox3D73" type="CSGBox3D" parent="Ground" unique_id=1964849558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -6)
+use_collision = true
+
+[node name="CSGBox3D74" type="CSGBox3D" parent="Ground" unique_id=90890900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -7)
+use_collision = true
+
+[node name="CSGBox3D75" type="CSGBox3D" parent="Ground" unique_id=1453176741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -7)
+use_collision = true
+
+[node name="CSGBox3D76" type="CSGBox3D" parent="Ground" unique_id=197139963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -6)
+use_collision = true
+
+[node name="CSGBox3D77" type="CSGBox3D" parent="Ground" unique_id=1143097563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -5)
+use_collision = true
+
+[node name="CSGBox3D78" type="CSGBox3D" parent="Ground" unique_id=1269340816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -5)
+use_collision = true
+
+[node name="CSGBox3D79" type="CSGBox3D" parent="Ground" unique_id=727549372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -5)
+use_collision = true
+
+[node name="CSGBox3D80" type="CSGBox3D" parent="Ground" unique_id=812697750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -6)
+use_collision = true
+
+[node name="CSGBox3D81" type="CSGBox3D" parent="Ground" unique_id=559158415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -7)
+use_collision = true

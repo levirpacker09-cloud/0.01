@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WandMaterial" format=3 uid="uid://p0lwfdg2r4cj"]
+
+[ext_resource type="Script" uid="uid://dfyihib3wq55j" path="res://Scripts/wand_material.gd" id="1_v6rvd"]
+
+[resource]
+script = ExtResource("1_v6rvd")
+display_name = "Granit"
+is_wood = false
+base_damage = 12.0
+base_cooldown = 0.6
+base_length = 0.8
+affinity = 1
+drawback = 0
+drawback_strength = 0.8500000000000001
+metadata/_custom_type_script = "uid://dfyihib3wq55j"

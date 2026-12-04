@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://x3m423pmga44"]
+
+[ext_resource type="Script" uid="uid://crvgnbe3gqypf" path="res://Scripts/item_data.gd" id="1_d3k6j"]
+[ext_resource type="Resource" uid="uid://cujd1p0a14c7c" path="res://Loot Table/Material Types/cobblestone.tres" id="2_l6l7q"]
+
+[resource]
+script = ExtResource("1_d3k6j")
+display_name = "Rock"
+kind = 1
+color = Color(0.23392546, 0.23392546, 0.23392543, 1)
+wand_material = ExtResource("2_l6l7q")
+crystal_tier = 0
+metadata/_custom_type_script = "uid://crvgnbe3gqypf"

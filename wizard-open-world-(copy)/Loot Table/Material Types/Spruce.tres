@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WandMaterial" format=3 uid="uid://dt6eorv5vh4q"]
+
+[ext_resource type="Script" uid="uid://dfyihib3wq55j" path="res://Scripts/wand_material.gd" id="1_o0vu5"]
+
+[resource]
+script = ExtResource("1_o0vu5")
+display_name = "Spruce"
+affinity = 1
+drawback = 2
+metadata/_custom_type_script = "uid://dfyihib3wq55j"

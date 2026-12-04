@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c4gdwy4sqrhjv"]
+
+[ext_resource type="Script" uid="uid://crvgnbe3gqypf" path="res://Scripts/item_data.gd" id="1_ovs1i"]
+[ext_resource type="Resource" uid="uid://p0lwfdg2r4cj" path="res://Loot Table/Material Types/Granit.tres" id="2_xokgm"]
+
+[resource]
+script = ExtResource("1_ovs1i")
+display_name = "Granite"
+kind = 1
+color = Color(0.8573938, 0.7183471, 0.63204336, 1)
+wand_material = ExtResource("2_xokgm")
+crystal_tier = 0
+metadata/_custom_type_script = "uid://crvgnbe3gqypf"

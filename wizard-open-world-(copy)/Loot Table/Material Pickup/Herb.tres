@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://vwsrdlgwc7nb"]
+
+[ext_resource type="Script" uid="uid://crvgnbe3gqypf" path="res://Scripts/item_data.gd" id="1_1eja0"]
+
+[resource]
+script = ExtResource("1_1eja0")
+display_name = "Herb"
+kind = 3
+color = Color(0.55716527, 0.0039184205, 0.96405774, 1)
+crystal_tier = 0
+heal_amount = 100.0
+metadata/_custom_type_script = "uid://crvgnbe3gqypf"

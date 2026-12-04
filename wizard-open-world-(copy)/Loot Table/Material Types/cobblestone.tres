@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WandMaterial" format=3 uid="uid://cujd1p0a14c7c"]
+
+[ext_resource type="Script" uid="uid://dfyihib3wq55j" path="res://Scripts/wand_material.gd" id="1_cen3r"]
+
+[resource]
+script = ExtResource("1_cen3r")
+display_name = "cobblestone"
+is_wood = false
+base_damage = 14.0
+base_cooldown = 0.7
+base_length = 0.6
+affinity = 0
+metadata/_custom_type_script = "uid://dfyihib3wq55j"

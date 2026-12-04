@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="WandMaterial" format=3 uid="uid://c1b7pmg8xspkb"]
+
+[ext_resource type="Script" uid="uid://dfyihib3wq55j" path="res://Scripts/wand_material.gd" id="1_y7wfs"]
+
+[resource]
+script = ExtResource("1_y7wfs")
+metadata/_custom_type_script = "uid://dfyihib3wq55j"

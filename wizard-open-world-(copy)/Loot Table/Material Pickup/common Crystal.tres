@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ddjtqmxcfvtk2"]
+
+[ext_resource type="Script" uid="uid://crvgnbe3gqypf" path="res://Scripts/item_data.gd" id="1_1m4e5"]
+
+[resource]
+script = ExtResource("1_1m4e5")
+display_name = "CCrystal"
+kind = 2
+color = Color(0.6824407, 0.613264, 0.752593, 1)
+metadata/_custom_type_script = "uid://crvgnbe3gqypf"

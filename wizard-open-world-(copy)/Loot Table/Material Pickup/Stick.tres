@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://whc7w30672tw"]
+
+[ext_resource type="Script" uid="uid://crvgnbe3gqypf" path="res://Scripts/item_data.gd" id="1_h2wqg"]
+[ext_resource type="Resource" uid="uid://c1b7pmg8xspkb" path="res://Loot Table/Material Types/Birch.tres" id="2_5822b"]
+
+[resource]
+script = ExtResource("1_h2wqg")
+display_name = "Stick"
+kind = 0
+color = Color(0.3689407, 0.22349957, 0.11679145, 1)
+wand_material = ExtResource("2_5822b")
+crystal_tier = 0
+metadata/_custom_type_script = "uid://crvgnbe3gqypf"

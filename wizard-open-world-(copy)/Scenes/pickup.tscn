@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bxfth8ebm6tc7"]
+
+[ext_resource type="Script" uid="uid://crwyhewyldhdu" path="res://Scripts/pickup.gd" id="1_v7u4w"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vkqoe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_co6qv"]
+
+[node name="pickup" type="StaticBody3D" unique_id=248164497]
+script = ExtResource("1_v7u4w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=929976043]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+mesh = SubResource("BoxMesh_vkqoe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1677487275]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+shape = SubResource("BoxShape3D_co6qv")

@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://bhf4kqpwsgo0i"]
+
+[ext_resource type="Script" uid="uid://7ssayhga1ftv" path="res://wand.gd" id="1_0xm2m"]
+[ext_resource type="Shader" uid="uid://bn8orjkl5itab" path="res://main.gdshader" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://q47weus5aedd" path="res://projectile.tscn" id="2_h2yge"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_3fnq4"]
+
+[sub_resource type="Sky" id="Sky_yddip"]
+sky_material = SubResource("PhysicalSkyMaterial_3fnq4")
+
+[sub_resource type="Environment" id="Environment_vkqoe"]
+background_mode = 2
+background_energy_multiplier = 1.7
+sky = SubResource("Sky_yddip")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+reflected_light_source = 2
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_co6qv"]
+
+[sub_resource type="Compositor" id="Compositor_gjxql"]
+
+[sub_resource type="GDScript" id="GDScript_mttcx"]
+script/source = "extends CharacterBody3D
+
+const WALK_SPEED = 5.0
+const SPRINT_SPEED = 8.0
+const CROUCH_SPEED = 2.5
+const JUMP_VELOCITY = 4.5
+const MOUSE_SENSITIVITY = 0.003
+
+const STAND_HEIGHT = 1.8
+const CROUCH_HEIGHT = 1.0
+const EYE_OFFSET = 0.2 # how far below the top of the capsule the camera sits
+const CROUCH_TRANSITION_SPEED = 10.0
+
+@onready var head: Node3D = $Head
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var ceiling_check: RayCast3D = $CeilingCheck
+
+var capsule: CapsuleShape3D
+var is_crouching := false
+
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# Duplicate so resizing doesn't affect other instances sharing this resource
+	capsule = collision_shape.shape.duplicate()
+	collision_shape.shape = capsule
+	capsule.height = STAND_HEIGHT
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		# Turn the whole body left/right, tilt only the head up/down
+		rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
+		head.rotate_x(-event.relative.y * MOUSE_SENSITIVITY)
+		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+
+	# Press Escape to free the mouse, click to recapture
+	if event.is_action_pressed(\"ui_cancel\"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _physics_process(delta: float) -> void:
+	# Gravity
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Jump (can't jump while crouched)
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor() and not is_crouching:
+		velocity.y = JUMP_VELOCITY
+
+	_update_crouch(delta)
+
+	# Pick speed
+	var speed := WALK_SPEED
+	if is_crouching:
+		speed = CROUCH_SPEED
+	elif Input.is_action_pressed(\"sprint\"):
+		speed = SPRINT_SPEED
+
+	# Movement
+	var input_dir := Input.get_vector(\"move_left\", \"move_right\", \"move_forward\", \"move_backward\")
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if direction:
+		velocity.x = direction.x * speed
+		velocity.z = direction.z * speed
+	else:
+		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.z = move_toward(velocity.z, 0, speed)
+
+	move_and_slide()
+
+
+func _update_crouch(delta: float) -> void:
+	if Input.is_action_pressed(\"crouch\"):
+		is_crouching = true
+	elif is_crouching and not ceiling_check.is_colliding():
+		# Only stand up if there's nothing above you
+		is_crouching = false
+
+	var target_height := CROUCH_HEIGHT if is_crouching else STAND_HEIGHT
+	capsule.height = lerp(capsule.height, target_height, delta * CROUCH_TRANSITION_SPEED)
+
+	# Keep the capsule's bottom at the player's feet and move the camera with it
+	collision_shape.position.y = capsule.height / 2.0
+	head.position.y = capsule.height - EYE_OFFSET
+"
+
+[sub_resource type="BoxMesh" id="BoxMesh_g2vqp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vvysn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_co6qv"]
+render_priority = 0
+shader = ExtResource("1_ig7tw")
+shader_parameter/base_color = Color(0.75, 0.75, 0.75, 1)
+shader_parameter/line_color = Color(0.2, 0.2, 0.2, 1)
+shader_parameter/grid_size = 1.0
+
+[node name="Main" type="Node3D" unique_id=873349573]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=51356188]
+environment = SubResource("Environment_vkqoe")
+camera_attributes = SubResource("CameraAttributesPractical_co6qv")
+compositor = SubResource("Compositor_gjxql")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=346504862]
+transform = Transform3D(1, 0, 0, 0, 0.8087115, 0.58820546, 0, -0.58820546, 0.8087115, -2.3206263, 0.6666012, 1.1324835)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=2007537506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = SubResource("GDScript_mttcx")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=1381683752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=1560270827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+current = true
+far = 4000.7
+
+[node name="Wand" type="Node3D" parent="Player/Head/Camera3D" unique_id=1098470792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3947717, -0.5315399, -0.4057179)
+script = ExtResource("1_0xm2m")
+projectile_scene = ExtResource("2_h2yge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/Head/Camera3D/Wand" unique_id=1177193295]
+transform = Transform3D(0.2, 0, 0, 0, 1, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("BoxMesh_g2vqp")
+
+[node name="Muzzle" type="Marker3D" parent="Player/Head/Camera3D/Wand" unique_id=512239725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4585395, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1393893282]
+shape = SubResource("CapsuleShape3D_vvysn")
+debug_color = Color(0.9529412, 0, 0.19215687, 1)
+
+[node name="CeilingCheck" type="RayCast3D" parent="Player" unique_id=1348476410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+exclude_parent = false
+target_position = Vector3(0, 1, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=979006682]
+use_collision = true
+size = Vector3(100, 1, 100)
+material = SubResource("ShaderMaterial_co6qv")

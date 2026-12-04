@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://dwtf7ej4vfwdt"]
+
+[ext_resource type="Script" uid="uid://crvgnbe3gqypf" path="res://Scripts/item_data.gd" id="1_6lhej"]
+[ext_resource type="Resource" uid="uid://whc7w30672tw" path="res://Loot Table/Material Pickup/Stick.tres" id="2_px6im"]
+[ext_resource type="Script" uid="uid://tjw21tbs8eb3" path="res://Scripts/loot_table.gd" id="2_xndyk"]
+[ext_resource type="Resource" uid="uid://dbg1tkvdt1q0r" path="res://Loot Table/Material Pickup/Spruce Log.tres" id="3_lrjbq"]
+[ext_resource type="Resource" uid="uid://c4gdwy4sqrhjv" path="res://Loot Table/Material Pickup/Granite Chuck.tres" id="4_bopee"]
+[ext_resource type="Resource" uid="uid://vwsrdlgwc7nb" path="res://Loot Table/Material Pickup/Herb.tres" id="5_mf4vr"]
+[ext_resource type="Resource" uid="uid://ddjtqmxcfvtk2" path="res://Loot Table/Material Pickup/common Crystal.tres" id="6_s2n51"]
+[ext_resource type="Resource" uid="uid://dkulptoxk83eb" path="res://Loot Table/Material Pickup/Rare Crystal.tres" id="7_uml68"]
+
+[resource]
+script = ExtResource("2_xndyk")
+items = Array[ExtResource("1_6lhej")]([ExtResource("2_px6im"), ExtResource("3_lrjbq"), ExtResource("4_bopee"), ExtResource("5_mf4vr"), ExtResource("6_s2n51"), ExtResource("7_uml68")])
+weights = Array[float]([40.0, 15.0, 15.0, 20.0, 8.0, 2.0])
+metadata/_custom_type_script = "uid://tjw21tbs8eb3"

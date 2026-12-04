@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dbg1tkvdt1q0r"]
+
+[ext_resource type="Script" uid="uid://crvgnbe3gqypf" path="res://Scripts/item_data.gd" id="1_kojpv"]
+[ext_resource type="Resource" uid="uid://dt6eorv5vh4q" path="res://Loot Table/Material Types/Spruce.tres" id="2_mfepm"]
+
+[resource]
+script = ExtResource("1_kojpv")
+display_name = "Spruce Log"
+kind = 0
+color = Color(0.57298005, 0.19394523, 0.17653188, 1)
+wand_material = ExtResource("2_mfepm")
+crystal_tier = 0
+metadata/_custom_type_script = "uid://crvgnbe3gqypf"
